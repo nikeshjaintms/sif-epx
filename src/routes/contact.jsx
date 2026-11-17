@@ -98,12 +98,12 @@ const contactStats = [
   {
     icon: Building,
     label: 'Corporate Office',
-    value: 'I-Thum, Sector-62, Noida',
+    value: 'I-Thum Business Park, Office No. 607, 6th Floor, Tower-C, Sector-62, Noida - 201309, UP',
     href: 'https://maps.google.com/?q=I-Thum+Sector+62+Noida',
   },
   {
     icon: Phone,
-    label: 'Direct Line',
+    label: 'Mobile Number',
     value: companyInfo.contact.phones[0],
     href: `tel:${companyInfo.contact.phones[0]}`,
   },
@@ -183,68 +183,63 @@ function ContactPage() {
         </div>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 2. FAST CONTACT STATS / ACCELERATORS (2x2 Grid with Tap-to-Call/Mail)     */}
-      {/* ========================================================================= */}
+    
+     
+      {/* CONTACT DETAILS - ONE SINGLE CARD */}
       <section className="py-6 sm:py-10 bg-sif-standards border-b border-sky-200/80">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-            {contactStats.map((stat, idx) => {
-              const Icon = stat.icon
-              const CardInner = (
-                <SpotlightCard
-                  spotlightColor="rgba(34, 184, 240, 0.22)"
-                  size={240}
-                  className="rounded-2xl border border-sky-200/90 bg-white p-3.5 sm:p-5 shadow-xs hover:border-[#1E40D8] transition-all flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-3.5 h-full text-left"
-                >
-                  <div className="p-2.5 sm:p-3 rounded-xl bg-sky-100 text-[#0B1F6B] shrink-0">
-                    <Icon className="w-4 sm:w-5 h-4 sm:h-5 text-[#1E40D8]" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-mono font-bold text-slate-500 uppercase block truncate">
-                      {stat.label}
-                    </span>
-                    <span className="text-xs sm:text-base font-black text-[#0B1F6B] block truncate">
-                      {stat.value}
-                    </span>
-                  </div>
-                </SpotlightCard>
-              )
+        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
 
-              if (stat.href) {
-                return (
-                  <motion.a
+          <SpotlightCard
+            spotlightColor="rgba(34, 184, 240, 0.22)"
+            size={450}
+            className="rounded-2xl border border-sky-200 bg-white p-4 sm:p-6 shadow-md w-full"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+              {contactStats.map((stat, idx) => {
+                const Icon = stat.icon
+
+                const content = (
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div className="p-2.5 rounded-xl bg-sky-100 text-[#1E40D8] shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <span className="block text-xs font-bold text-slate-500 uppercase mb-1">
+                        {stat.label}
+                      </span>
+
+                      <span className="block text-sm sm:text-base font-black text-[#0B1F6B] whitespace-normal break-words [overflow-wrap:anywhere] leading-relaxed">
+                        {stat.value}
+                      </span>
+                    </div>
+                  </div>
+                )
+
+                return stat.href ? (
+                  <a
                     key={idx}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15, margin: '0px 0px -10% 0px' }}
-                    transition={{ duration: 0.7, delay: (idx % 5) * 0.1, ease: [0.22, 1, 0.36, 1] }}
                     href={stat.href}
-                    className="block hover:scale-[1.01] transition-transform h-full"
                     target={stat.href.startsWith('http') ? '_blank' : undefined}
                     rel={stat.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="block min-w-0 hover:opacity-80 transition-opacity"
                   >
-                    {CardInner}
-                  </motion.a>
+                    {content}
+                  </a>
+                ) : (
+                  <div key={idx} className="min-w-0">
+                    {content}
+                  </div>
                 )
-              }
+              })}
 
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15, margin: '0px 0px -10% 0px' }}
-                  transition={{ duration: 0.7, delay: (idx % 5) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full"
-                >
-                  {CardInner}
-                </motion.div>
-              )
-            })}
-          </div>
+            </div>
+          </SpotlightCard>
+
         </div>
       </section>
+
 
       {/* ========================================================================= */}
       {/* 3. REGIONAL DESKS & WORKS INTERACTIVE LOCATOR                             */}
