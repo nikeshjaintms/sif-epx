@@ -195,16 +195,16 @@ function ContactPage() {
                 <SpotlightCard
                   spotlightColor="rgba(34, 184, 240, 0.22)"
                   size={240}
-                  className="rounded-2xl border border-sky-200/90 bg-white p-3.5 sm:p-5 shadow-xs hover:border-[#1E40D8] transition-all flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-3.5 h-full text-left"
+                  className="rounded-2xl border border-sky-200/90 bg-white p-3 sm:p-5 shadow-xs hover:border-[#1E40D8] transition-all flex flex-col sm:flex-row items-start sm:items-center space-y-2.5 sm:space-y-0 sm:space-x-3.5 h-full text-left"
                 >
-                  <div className="p-2.5 sm:p-3 rounded-xl bg-sky-100 text-[#0B1F6B] shrink-0">
+                  <div className="p-2 sm:p-3 rounded-xl bg-sky-100 text-[#0B1F6B] shrink-0">
                     <Icon className="w-4 sm:w-5 h-4 sm:h-5 text-[#1E40D8]" />
                   </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-mono font-bold text-slate-500 uppercase block truncate">
+                  <div className="min-w-0 w-full flex-1">
+                    <span className="text-[10px] sm:text-xs font-mono font-bold text-slate-500 uppercase block tracking-wider leading-tight">
                       {stat.label}
                     </span>
-                    <span className="text-xs sm:text-base font-black text-[#0B1F6B] block truncate">
+                    <span className="text-xs sm:text-base font-black text-[#0B1F6B] block leading-snug break-words whitespace-normal mt-0.5">
                       {stat.value}
                     </span>
                   </div>

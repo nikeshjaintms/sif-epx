@@ -621,7 +621,7 @@ function ClientsPage() {
               <div
                 role="tablist"
                 aria-label="Case Study Selector"
-                className="w-full md:w-auto flex items-center gap-1.5 p-1 rounded-2xl bg-sky-100/70 border border-sky-200 overflow-x-auto no-scrollbar"
+                className="w-full md:w-auto grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-slate-100/90 border border-slate-200/90 shadow-inner shrink-0"
               >
                 {caseStudies.map((s, idx) => {
                   const isSelected = activeCaseStudyIndex === idx
@@ -632,13 +632,16 @@ function ClientsPage() {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setActiveCaseStudyIndex(idx)}
-                      className={`flex-1 min-w-max py-2.5 px-3.5 rounded-xl text-xs font-mono font-bold transition-all whitespace-nowrap cursor-pointer touch-target-min flex items-center justify-center gap-1.5 focus:outline-hidden ${
+                      className={`min-h-[48px] py-2 px-2.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer touch-target-min flex items-center justify-center gap-1.5 sm:gap-2 text-center focus:outline-hidden ${
                         isSelected
-                          ? 'bg-gradient-to-r from-[#001B79] to-[#0284C7] text-white shadow-sm ring-1 ring-sky-300'
-                          : 'text-slate-600 hover:text-[#001B79] hover:bg-white/60'
+                          ? 'bg-gradient-to-r from-[#001B79] via-[#00229C] to-[#0284C7] text-white shadow-md shadow-blue-900/20 ring-1 ring-sky-300/40'
+                          : 'bg-white/80 hover:bg-white text-slate-700 hover:text-[#001B79] border border-slate-200/70 hover:border-slate-300 shadow-2xs'
                       }`}
                     >
-                      <span>{s.client}</span>
+                      <Building2 className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-sky-300' : 'text-[#0284C7]'}`} />
+                      <span className="leading-tight text-center whitespace-normal break-words">
+                        {s.client}
+                      </span>
                     </button>
                   )
                 })}

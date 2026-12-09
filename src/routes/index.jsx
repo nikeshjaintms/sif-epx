@@ -313,7 +313,7 @@ function InteractiveProcessPlantFlowSVG() {
               <button
                 key={item.id}
                 onClick={() => setSelectedUnit(item.id)}
-                className={`shrink-0 flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all ${
+                className={`shrink-0 flex items-center space-x-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-mono font-bold transition-all touch-target-min cursor-pointer ${
                   isAct
                     ? 'bg-gradient-to-r from-[#001B79] to-[#0284C7] text-white shadow-md shadow-sky-300/40 ring-2 ring-sky-300'
                     : 'bg-white text-slate-700 hover:bg-sky-50 border border-sky-200 shadow-xs'
@@ -1109,6 +1109,16 @@ function SifBespokeHomeThree() {
   const [configBusbar, setConfigBusbar] = useState('3200A Cu')
   const [configIngress, setConfigIngress] = useState('IP66')
   const [configStep, setConfigStep] = useState(0)
+  const activePillRef = useRef(null)
+  useEffect(() => {
+    if (activePillRef.current) {
+      activePillRef.current.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      })
+    }
+  }, [configStep])
   const [showFullWhatWeDo, setShowFullWhatWeDo] = useState(false)
 
   // Hero Carousel Slider State & Autoplay (Rexel-inspired but original SIF engineering content)
@@ -1479,6 +1489,16 @@ function SifBespokeHomeThree() {
     }
   }
 
+  const handleInstantQuoteBOM = () => {
+    const bomSpec = `IEC 61439 Type-Tested: ${configEnclosure} • ${configBreaker} • ${configForm} • ${configBusbar} • ${configIngress}`
+    setFormData((prev) => ({
+      ...prev,
+      serviceInterest: 'IEC 61439 Panel Building & Switchgear',
+      message: `Requesting technical proposal and fast quotation for custom configuration: ${bomSpec}. Please provide bill of materials and delivery timeline.`,
+    }))
+    scrollToSection('contact-consultation')
+  }
+
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#0284C7] selection:text-white antialiased overflow-x-hidden">
       
@@ -1585,7 +1605,7 @@ function SifBespokeHomeThree() {
 
             {/* Interactive Carousel Slide Indicators & Controls (Rexel-Style with Dynamic Progress) */}
             <div className="flex items-center justify-between pt-8 sm:pt-12">
-              <div className="flex items-center space-x-2.5">
+              <div className="flex items-center space-x-1 sm:space-x-1.5">
                 {heroSlides.map((slide, sIdx) => {
                   const isActive = currentSlide === sIdx
                   return (
@@ -1594,12 +1614,16 @@ function SifBespokeHomeThree() {
                       type="button"
                       onClick={() => setCurrentSlide(sIdx)}
                       aria-label={`Go to slide ${sIdx + 1}`}
-                      className={`h-2.5 rounded-full transition-all duration-500 cursor-pointer ${
-                        isActive
-                          ? 'w-10 bg-gradient-to-r from-[#38BDF8] to-[#0284C7] shadow-md shadow-sky-400/50'
-                          : 'w-2.5 bg-white/35 hover:bg-white/60'
-                      }`}
-                    />
+                      className="group relative flex items-center justify-center min-h-[44px] min-w-[36px] sm:min-w-[40px] px-1 py-3 cursor-pointer touch-target-min"
+                    >
+                      <span
+                        className={`h-2.5 rounded-full transition-all duration-500 block ${
+                          isActive
+                            ? 'w-10 bg-gradient-to-r from-[#38BDF8] to-[#0284C7] shadow-md shadow-sky-400/50'
+                            : 'w-2.5 bg-white/35 group-hover:bg-white/60'
+                        }`}
+                      />
+                    </button>
                   )
                 })}
               </div>
@@ -2014,11 +2038,12 @@ function SifBespokeHomeThree() {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-gradient-to-r from-sky-50 to-blue-100/60 border border-sky-200 flex items-center justify-between text-xs font-mono">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-sky-50 to-blue-100/60 border border-sky-200 flex flex-wrap items-center justify-between text-xs font-mono gap-2">
                     <span className="text-slate-700 font-bold">ISO 9001:2015 AUDITED QAP</span>
                     <button
+                      type="button"
                       onClick={() => scrollToSection('contact-consultation')}
-                      className="text-[#001B79] hover:text-[#0284C7] font-black uppercase"
+                      className="text-[#001B79] hover:text-[#0284C7] font-black uppercase px-3 py-2 min-h-[44px] rounded-lg hover:bg-sky-200/50 inline-flex items-center touch-target-min transition-colors cursor-pointer"
                     >
                       REQUEST STAGE SCOPE &gt;
                     </button>
@@ -2066,16 +2091,16 @@ function SifBespokeHomeThree() {
             </p>
           </div>
 
-          <div className="rounded-3xl bg-gradient-to-br from-white via-sky-50/40 to-[#E0F2FE]/60 border border-sky-200/90 p-6 sm:p-12 shadow-xl shadow-sky-100/50 text-slate-900">
+          <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white via-sky-50/40 to-[#E0F2FE]/60 border border-sky-200/90 p-3.5 sm:p-6 lg:p-12 shadow-xl shadow-sky-100/50 text-slate-900">
             
             {/* Mobile Step-by-Step Wizard (<lg) */}
-            <div className="lg:hidden space-y-5">
+            <div className="lg:hidden space-y-4 sm:space-y-5">
               {/* Step indicator header */}
-              <div className="flex items-center justify-between pb-3 border-b border-sky-200 text-xs font-mono">
-                <span className="font-bold text-[#001B79]">
+              <div className="flex items-center justify-between pb-3 border-b border-sky-200 text-xs font-mono gap-2">
+                <span className="font-bold text-[#001B79] text-[11px] sm:text-xs truncate min-w-0">
                   STEP {configStep + 1} OF 5: {['ENCLOSURE', 'CIRCUIT BREAKER', 'FORM SEGREGATION', 'COPPER BUSBAR', 'INGRESS PROTECTION'][configStep]}
                 </span>
-                <span className="text-[#0284C7] font-semibold">{((configStep + 1) * 20)}%</span>
+                <span className="text-[#0284C7] font-bold text-xs shrink-0">{((configStep + 1) * 20)}%</span>
               </div>
 
               {/* Progress bar */}
@@ -2087,15 +2112,16 @@ function SifBespokeHomeThree() {
               </div>
 
               {/* Step pill navigation */}
-              <div className="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
+              <div className="flex gap-1.5 overflow-x-auto no-scrollbar py-1 scroll-smooth">
                 {['1. Enclosure', '2. Breaker', '3. Form', '4. Busbar', '5. Ingress'].map((stTitle, sIdx) => (
                   <button
                     key={sIdx}
+                    ref={configStep === sIdx ? activePillRef : null}
                     onClick={() => setConfigStep(sIdx)}
-                    className={`px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold whitespace-nowrap transition-all ${
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-mono font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer ${
                       configStep === sIdx
-                        ? 'bg-[#001B79] text-white shadow-xs'
-                        : 'bg-white/80 text-slate-600 border border-sky-200'
+                        ? 'bg-[#001B79] text-white shadow-xs ring-2 ring-sky-300'
+                        : 'bg-white/90 text-slate-600 border border-sky-200 hover:bg-sky-50'
                     }`}
                   >
                     {stTitle}
@@ -2237,19 +2263,24 @@ function SifBespokeHomeThree() {
               </div>
 
               {/* Mobile Selected Summary Box */}
-              <div className="p-4 rounded-2xl bg-white border border-sky-200 space-y-2 font-mono text-xs shadow-md">
-                <div className="text-[10px] font-bold text-[#0369A1] flex items-center space-x-1">
-                  <CheckSquare className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-sky-200 space-y-2.5 font-mono text-xs shadow-md">
+                <div className="text-[10px] font-bold text-[#0369A1] flex items-center space-x-1.5">
+                  <CheckSquare className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   <span>SELECTED CONFIGURATION:</span>
                 </div>
-                <div className="text-xs font-bold text-[#001B79] leading-snug">
+                <div className="text-[11px] sm:text-xs font-bold text-[#001B79] leading-snug break-words">
                   {configEnclosure} • {configBreaker} • {configForm} • {configBusbar} • {configIngress}
                 </div>
                 <button
-                  onClick={() => scrollToSection('contact-consultation')}
-                  className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-[#001B79] via-[#00229C] to-[#0284C7] text-white font-black text-xs uppercase tracking-wider shadow-md"
+                  type="button"
+                  onClick={handleInstantQuoteBOM}
+                  className="w-full mt-2 py-3 px-3 rounded-xl bg-gradient-to-r from-[#001B79] via-[#00229C] to-[#0284C7] hover:from-[#00145A] hover:to-[#0369A1] active:scale-[0.98] text-white font-black text-[11px] sm:text-xs uppercase tracking-normal sm:tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 touch-target-min cursor-pointer"
                 >
-                  GET INSTANT QUOTE FOR THIS BOM
+                  <Sparkles className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                  <span className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight text-center">
+                    <span className="whitespace-nowrap">GET INSTANT QUOTE</span>{' '}
+                    <span className="whitespace-nowrap">FOR THIS BOM</span>
+                  </span>
                 </button>
               </div>
             </div>
@@ -2370,6 +2401,29 @@ function SifBespokeHomeThree() {
             </div>
 
             {/* Desktop Generated Specification Preview Console */}
+            <div className="hidden lg:flex mt-8 p-6 rounded-2xl bg-white border border-sky-200 items-center justify-between gap-6 font-mono text-xs shadow-md shadow-sky-100/50">
+              <div className="space-y-1">
+                <span className="text-[#0369A1] font-bold flex items-center space-x-1.5">
+                  <CheckSquare className="w-4 h-4 text-emerald-600" />
+                  <span>CUSTOM SPECIFICATION GENERATED:</span>
+                </span>
+                <p className="text-[#001B79] text-sm font-black">
+                  IEC 61439 Type-Tested {configEnclosure} • {configBreaker} • {configForm} • {configBusbar} • {configIngress}
+                </p>
+                <span className="text-slate-600 text-[11px] block">
+                  Includes 100% In-House Routine FAT Testing, Weidmüller Push-In Terminals &amp; CEIG Clearance Dossier.
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleInstantQuoteBOM}
+                className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#001B79] via-[#00229C] to-[#0284C7] hover:opacity-95 text-white font-black text-xs uppercase tracking-wider transition-colors shrink-0 shadow-lg shadow-sky-200 border border-sky-400/40 flex items-center gap-2 cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4 text-sky-300" />
+                <span>GET INSTANT QUOTE FOR THIS BOM</span>
+              </button>
+            </div>
            
           </div>
 
@@ -2443,7 +2497,7 @@ function SifBespokeHomeThree() {
               <button
                 type="button"
                 onClick={() => setShowFullWhatWeDo(!showFullWhatWeDo)}
-                className="text-xs font-mono font-bold text-[#0284C7] flex items-center space-x-1"
+                className="text-xs font-mono font-bold text-[#0284C7] inline-flex items-center space-x-1.5 py-2.5 px-3 rounded-lg hover:bg-sky-50 transition-colors min-h-[44px] cursor-pointer touch-target-min"
               >
                 <span>{showFullWhatWeDo ? 'Read Less ▲' : 'Read More ▼'}</span>
               </button>
@@ -2553,7 +2607,7 @@ function SifBespokeHomeThree() {
 
             <Link
               to="/industries"
-              className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#001B79] hover:text-[#0284C7] flex items-center gap-2 transition-colors"
+              className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#001B79] hover:text-[#0284C7] inline-flex items-center gap-2 py-2.5 px-3 rounded-lg hover:bg-sky-100/60 min-h-[44px] transition-colors touch-target-min"
             >
               <span>View All Industries</span>
               <ArrowRight className="size-4" />
@@ -2625,7 +2679,7 @@ function SifBespokeHomeThree() {
 
             <button
               onClick={() => scrollToSection('contact-consultation')}
-              className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#001B79] hover:text-[#0284C7] hover:underline shrink-0"
+              className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#001B79] hover:text-[#0284C7] hover:underline shrink-0 py-2.5 px-3 rounded-lg hover:bg-sky-100/60 min-h-[44px] touch-target-min cursor-pointer"
             >
               <span>Download Solutions Catalog</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -2688,7 +2742,7 @@ function SifBespokeHomeThree() {
                         <Link
                           to="/services/$serviceId"
                           params={{ serviceId: srv.slug }}
-                          className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-wider text-sky-300 hover:text-white"
+                          className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-sky-300 hover:text-white py-2 min-h-[44px] touch-target-min"
                         >
                           <span>Learn More</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -2858,7 +2912,207 @@ function SifBespokeHomeThree() {
         </div>
       </section>
 
- 
+      {/* ========================================================================= */}
+      {/* 12. CONTACT & PROPOSAL CONSULTATION DESK */}
+      {/* ========================================================================= */}
+      <section id="contact-consultation" className="py-20 sm:py-28 bg-gradient-to-b from-[#E0F2FE]/60 via-white to-[#F0F9FF] border-b border-sky-200">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+          
+          <div className="rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br from-[#001B79] via-[#0284C7] to-[#38BDF8] text-white overflow-hidden shadow-2xl border border-sky-300/40">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              
+              {/* Left Column: Direct Application Desk */}
+              <div className="lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-6 sm:space-y-8 border-b lg:border-b-0 lg:border-r border-white/20">
+                <div className="space-y-3 sm:space-y-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-mono font-bold uppercase tracking-widest text-sky-100 border border-white/30">
+                    PROJECT INQUIRY &amp; PROPOSAL
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
+                    Get In Touch With Our Application Desk
+                  </h2>
+                  <p className="text-xs sm:text-sm text-sky-100 leading-relaxed font-normal">
+                    Have a plant modernization, switchgear panel build, or turnkey process engineering requirement? Speak directly with our resident technocrats.
+                  </p>
+                </div>
+
+                <div className="space-y-4 text-xs text-sky-100">
+                  <div className="flex items-center space-x-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0 shadow-sm border border-white/20">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono text-sky-200 uppercase">DIRECT HOTLINE</div>
+                      <a href={`tel:${companyInfo.contact.phones[0]}`} className="text-sm font-bold text-white hover:text-sky-200">
+                        {companyInfo.contact.phones[0]}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0 shadow-sm border border-white/20">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono text-sky-200 uppercase">PROPOSAL INBOX</div>
+                      <a href={`mailto:${companyInfo.contact.emails[0]}`} className="text-sm font-bold text-white hover:text-sky-200 break-all">
+                        {companyInfo.contact.emails[0]}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0 shadow-sm border border-white/20">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono text-sky-200 uppercase">CORPORATE ENGINEERING HQ</div>
+                      <div className="text-xs font-semibold text-white">
+                        {companyInfo.corporateOffice.address}, {companyInfo.corporateOffice.city}, India
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 sm:pt-6 border-t border-white/20 flex items-center justify-between text-[11px] text-sky-200 font-mono">
+                  <span>ISO 9001:2015 AUDITED</span>
+                  <span>GUARANTEED 24-HR SLA</span>
+                </div>
+              </div>
+
+              {/* Right Column: Submission Form */}
+              <div className="lg:col-span-7 p-6 sm:p-10 lg:p-14 bg-white text-slate-900 flex flex-col justify-center">
+                {formSubmitted ? (
+                  <div className="text-center py-12 space-y-4">
+                    <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-md">
+                      <Check className="w-8 h-8" />
+                    </div>
+                    <h3 className="text-2xl font-black text-slate-900">Proposal Request Dispatched</h3>
+                    <p className="text-sm text-slate-600 max-w-md mx-auto">
+                      Thank you. A Senior SIF-EPX Application Engineer will review your requirements and respond within 24 business hours.
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleFormSubmit} className="space-y-4">
+                    <div className="space-y-1">
+                      <h3 className="text-xl sm:text-2xl font-black text-[#001B79]">Request a Technical Proposal</h3>
+                      <p className="text-xs text-slate-500">
+                        Fill in your requirements for preliminary sizing and budgetary estimates.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-1">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                          Full Name *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          placeholder="e.g. Vikram Malhotra"
+                          className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                          Phone / WhatsApp *
+                        </label>
+                        <input
+                          type="tel"
+                          required
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          placeholder="+91 98765 43210"
+                          className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                          Work Email *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder="vikram@company.com"
+                          className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                          Company &amp; Location
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.company}
+                          onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                          placeholder="Company Ltd, Vadodara"
+                          className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="idx-serviceInterest" className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Primary Engineering Package
+                      </label>
+                      <select
+                        id="idx-serviceInterest"
+                        value={formData.serviceInterest}
+                        onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
+                        className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-sky-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      >
+                        <option value="Turnkey Process Automation & SCADA">Turnkey Process Automation &amp; SCADA</option>
+                        <option value="IEC 61439 Panel Building & Switchgear">IEC 61439 Panel Building &amp; Switchgear</option>
+                        <option value="Industrial Wet Scrubber & Baghouses">Industrial Wet Scrubber &amp; Baghouse Arrays</option>
+                        <option value="Harmonic Mitigation & APFC Energy Audits">Harmonic Mitigation &amp; APFC Energy Audits</option>
+                        <option value="Integrated EPCM & 3D Plant Design">Integrated EPCM &amp; 3D Plant Design</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Project Scope &amp; Deliverables
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Please mention I/O count, vessel capacity, motor ratings, or target timeline..."
+                        className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284C7]"
+                      />
+                    </div>
+
+                    <div className="pt-2">
+                      <motion.button
+                        whileHover={{ scale: 1.01 }}
+                        whileTap={{ scale: 0.99 }}
+                        type="submit"
+                        className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#001B79] to-[#0284C7] hover:from-[#00145A] hover:to-[#0369A1] text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-sky-200 transition-all flex items-center justify-center space-x-2 touch-target-min cursor-pointer"
+                      >
+                        <span>Dispatch Engineering Scope</span>
+                        <Send className="w-4 h-4 ml-1.5" />
+                      </motion.button>
+                      <p className="text-[10px] text-slate-600 text-center mt-2 font-mono">
+                        Confidentiality guaranteed. NDA executed on request.
+                      </p>
+                    </div>
+                  </form>
+                )}
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
 
     </div>
   )

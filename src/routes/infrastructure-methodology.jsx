@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { motion, AnimatePresence } from 'motion/react'
 import {
@@ -208,23 +208,26 @@ const flowSteps = [
 
 function InfrastructureMethodologyPage() {
   const [expandedTrack, setExpandedTrack] = useState('control')
-  const [activeStep, setActiveStep] = useState(2) // Default to Stage 03: 9-Tank Chemical Cleaning
+  const [activeStep, setActiveStep] = useState(0) // Default to Stage 01: Design & GA Approval
   const [showAllTools, setShowAllTools] = useState(false)
   const stepperRef = useRef(null)
 
   const currentStep = flowSteps[activeStep]
   const CurrentStepIcon = currentStep.icon
 
-  const handleStepChange = (newStep) => {
-    setActiveStep(newStep)
-    if (stepperRef.current && stepperRef.current.children[newStep]) {
-      stepperRef.current.children[newStep].scrollIntoView({
-        behavior: 'smooth',
+  // Auto-scroll active stepper pill/card into center view
+  useEffect(() => {
+    if (stepperRef.current && stepperRef.current.children[activeStep]) {
+      stepperRef.current.children[activeStep].scrollIntoView({
         behavior: 'smooth',
         inline: 'center',
-        block: 'nearest'
+        block: 'nearest',
       })
     }
+  }, [activeStep])
+
+  const handleStepChange = (newStep) => {
+    setActiveStep(newStep)
   }
 
   return (
@@ -853,7 +856,7 @@ function InfrastructureMethodologyPage() {
                 ref={stepperRef}
                 role="tablist"
                 aria-label="Manufacturing Stages"
-                className="flex lg:grid lg:grid-cols-7 gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-2 sm:pb-3 snap-x relative z-10 -mx-4 px-4 sm:mx-0 sm:px-0"
+                className="flex lg:grid lg:grid-cols-7 gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-2 sm:pb-3 snap-x snap-mandatory scroll-smooth relative z-10 -mx-4 px-4 sm:mx-0 sm:px-0"
               >
                 {flowSteps.map((s, idx) => {
                   const isAct = idx === activeStep
@@ -865,32 +868,45 @@ function InfrastructureMethodologyPage() {
                       role="tab"
                       aria-selected={isAct}
                       onClick={() => handleStepChange(idx)}
-                      className={`min-w-[130px] sm:min-w-[170px] lg:min-w-0 p-3 sm:p-4 rounded-2xl text-left transition-all duration-300 border snap-start cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0284C7] flex flex-col justify-between shrink-0 ${
+                      className={`w-[135px] sm:w-[160px] lg:w-auto p-3 sm:p-4 rounded-2xl text-left transition-all duration-300 border snap-start cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0284C7] flex flex-col justify-between shrink-0 ${
                         isAct
-                          ? 'bg-gradient-to-br from-[#001B79] to-[#0284C7] text-white border-[#001B79] shadow-lg shadow-sky-900/20 scale-[1.02]'
-                          : 'bg-white hover:bg-sky-50/80 border-sky-200 text-slate-700'
+                          ? 'bg-gradient-to-br from-[#001B79] to-[#0284C7] text-white border-[#001B79] shadow-lg shadow-sky-900/20'
+                          : 'bg-white hover:bg-sky-50/80 border-sky-200 text-slate-700 hover:border-sky-300'
                       }`}
                     >
-                      <div className="flex items-center justify-between mb-2 sm:mb-3">
-                        <span className={`text-[10px] sm:text-[11px] font-mono font-black ${isAct ? 'text-sky-200' : 'text-[#0369A1]'}`}>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className={`text-[10px] sm:text-[11px] font-mono font-black tracking-wider ${isAct ? 'text-sky-200' : 'text-[#0284C7]'}`}>
                           STAGE {s.num}
                         </span>
-                        <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center ${isAct ? 'bg-white/20 text-white' : 'bg-sky-100 text-[#001B79]'}`}>
+                        <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center transition-colors ${
+                          isAct ? 'bg-white/20 text-white' : 'bg-sky-100 text-[#001B79]'
+                        }`}>
                           <StepIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </div>
                       </div>
 
-                      <span className="font-black text-xs sm:text-sm leading-snug line-clamp-1 sm:line-clamp-2">
+                      <span className={`font-black text-xs sm:text-sm leading-snug line-clamp-2 min-h-[2.25rem] flex items-center ${
+                        isAct ? 'text-white' : 'text-slate-800'
+                      }`}>
                         {s.title}
                       </span>
 
-                      {/* Active glowing indicator pill */}
-                      {isAct && (
-                        <div className="mt-2 sm:mt-3 pt-1.5 sm:pt-2 border-t border-white/20 flex items-center space-x-1.5 text-[9px] sm:text-[10px] font-mono text-emerald-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          <span>ACTIVE</span>
-                        </div>
-                      )}
+                      {/* Bottom status slot ensuring all cards have balanced vertical filling */}
+                      <div className={`mt-2 pt-1.5 border-t flex items-center justify-between text-[9px] sm:text-[10px] font-mono ${
+                        isAct ? 'border-white/20 text-emerald-300' : 'border-slate-100 text-slate-500'
+                      }`}>
+                        {isAct ? (
+                          <span className="flex items-center space-x-1 font-bold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span>ACTIVE</span>
+                          </span>
+                        ) : (
+                          <span className="text-slate-500 font-medium">STEP {idx + 1}/7</span>
+                        )}
+                        <span className={`text-[9px] font-semibold ${isAct ? 'text-sky-200' : 'text-[#0284C7]'}`}>
+                          {isAct ? 'INSPECT' : 'VIEW →'}
+                        </span>
+                      </div>
                     </button>
                   )
                 })}

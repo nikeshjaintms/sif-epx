@@ -128,36 +128,40 @@ export default function EpcmLifecycleExplorer() {
             <button
               key={stage.id}
               onClick={() => setActiveStageId(stage.id)}
-              className={`text-left p-4 rounded-2xl border transition-all relative overflow-hidden group ${
+              className={`text-left p-3.5 sm:p-4 rounded-2xl border transition-all relative overflow-hidden group flex flex-col justify-between h-full touch-target-min cursor-pointer ${
                 isActive
                   ? 'bg-gradient-to-br from-[#060E28] via-[#001B79] to-[#0284C7] text-white border-[#38BDF8] shadow-lg shadow-sky-900/20 ring-2 ring-[#38BDF8]/40'
                   : 'bg-white/90 hover:bg-white text-slate-800 border-sky-200/80 hover:border-sky-400 shadow-xs'
               }`}
             >
-              <div className="flex items-center justify-between mb-3">
-                <span
-                  className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-md ${
-                    isActive ? 'bg-white/20 text-sky-200' : 'bg-sky-100 text-[#001B79]'
+              <div>
+                <div className="flex items-center justify-between mb-2.5">
+                  <span
+                    className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                      isActive ? 'bg-white/20 text-sky-200' : 'bg-sky-100 text-[#001B79]'
+                    }`}
+                  >
+                    {stage.phase}
+                  </span>
+                  <span
+                    className={`w-7 h-7 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 shrink-0 ${
+                      isActive ? 'bg-[#38BDF8] text-[#001B79]' : 'bg-sky-50 text-[#0284C7]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </span>
+                </div>
+                <h4 className="font-bold text-xs sm:text-sm leading-snug whitespace-normal break-words">
+                  {stage.title}
+                </h4>
+                <p
+                  className={`text-[10.5px] sm:text-[11px] mt-1.5 leading-snug whitespace-normal break-words ${
+                    isActive ? 'text-sky-200' : 'text-slate-500'
                   }`}
                 >
-                  {stage.phase}
-                </span>
-                <span
-                  className={`w-7 h-7 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 ${
-                    isActive ? 'bg-[#38BDF8] text-[#001B79]' : 'bg-sky-50 text-[#0284C7]'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                </span>
+                  {stage.lead}
+                </p>
               </div>
-              <h4 className="font-bold text-xs sm:text-sm leading-snug line-clamp-1">{stage.title}</h4>
-              <p
-                className={`text-[11px] mt-1 line-clamp-1 ${
-                  isActive ? 'text-sky-200' : 'text-slate-500'
-                }`}
-              >
-                {stage.lead}
-              </p>
               {isActive && (
                 <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#38BDF8]" />
               )}

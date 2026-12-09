@@ -140,20 +140,20 @@ export function Header() {
           : 'bg-white lg:bg-white/95 lg:backdrop-blur-md border-slate-200/80 shadow-2xs'
       }`}
     >
-      {/* Top Industrial Credential Bar (--ink-900: #1B2336) */}
-      <div className="hidden border-b border-white/10 bg-[#1B2336] text-white px-4 py-2 text-xs sm:block shadow-xs">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between font-mono text-xs">
-          <div className="flex items-center space-x-2.5 text-slate-300">
+      {/* Top Industrial Credential Bar (--ink-900: #1B2336) — Hidden below 1024px to prevent horizontal spillage on portrait tablets */}
+      <div className="hidden border-b border-white/10 bg-[#1B2336] text-white px-4 py-1.5 text-xs lg:block shadow-xs">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between font-mono text-xs">
+          <div className="flex items-center space-x-2 text-slate-300">
             <span className="text-slate-200 font-semibold">Engineering</span>
             <span className="text-slate-500">|</span>
             <span className="text-slate-200 font-semibold">Procurement</span>
             <span className="text-slate-500">|</span>
             <span className="text-slate-200 font-semibold">Construction</span>
             <span className="text-slate-500">|</span>
-            <span className="text-slate-200 font-semibold">Commissioning (EPCC)</span>
+            <span className="text-slate-200 font-semibold">EPCC</span>
           </div>
 
-          <div className="flex items-center space-x-5 text-slate-300">
+          <div className="flex items-center space-x-4 text-slate-300">
             <a
               href={`tel:${companyInfo.contact.phones[0]}`}
               className="flex items-center space-x-1.5 transition-colors hover:text-[#22B8F0]"
@@ -169,8 +169,8 @@ export function Header() {
               <Mail className="h-3.5 w-3.5 text-[#22B8F0]" />
               <span>{companyInfo.contact.emails[0]}</span>
             </a>
-            <span className="text-slate-600">|</span>
-            <div className="flex items-center space-x-1.5 text-slate-400">
+            <span className="text-slate-600 hidden xl:inline">|</span>
+            <div className="hidden xl:flex items-center space-x-1.5 text-slate-400">
               <MapPin className="h-3.5 w-3.5 text-[#22B8F0]" />
               <span>{companyInfo.corporateOffice.city}, {companyInfo.corporateOffice.state}, India</span>
             </div>
@@ -491,7 +491,7 @@ export function Header() {
             aria-modal="true"
             aria-label="Mobile Navigation Menu"
             style={{ top: 0 }}
-            className="fixed inset-0 z-[100] bg-white flex flex-col lg:hidden shadow-2xl overflow-hidden animate-in fade-in"
+            className="fixed inset-y-0 right-0 z-[100] bg-white flex flex-col w-full sm:max-w-md sm:border-l sm:border-slate-200 lg:hidden shadow-2xl overflow-hidden animate-in fade-in slide-in-from-right-4"
           >
             {/* Top Dedicated Mobile Drawer Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-white shrink-0">

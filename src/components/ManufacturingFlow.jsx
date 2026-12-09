@@ -62,7 +62,7 @@ const flowSteps = [
 ]
 
 export default function ManufacturingFlow() {
-  const [activeStep, setActiveStep] = useState(2)
+  const [activeStep, setActiveStep] = useState(0)
   const current = flowSteps[activeStep]
   const Icon = current.icon
 
