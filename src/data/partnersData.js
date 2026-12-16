@@ -10,6 +10,7 @@ export const partnersCategories = [
   "Field Instrumentation & Valves",
   "Enterprise Software & SCADA",
   "Enclosures & Connectivity",
+  "Civil & Infrastructure EPC",
 ]
 
 export const partnersData = [
@@ -132,5 +133,23 @@ export const partnersData = [
     category: "Electrical & Switchgear",
     description: "Industrial switchgear, distribution equipment, and electrical accessories.",
     logo: "/images/partners/traj.png",
+  },
+  {
+    name: "Balajee Infratech & Constructions Pvt. Ltd. (BICPL)",
+    shortName: "Balajee Infratech (BICPL)",
+    category: "Civil & Infrastructure EPC",
+    description:
+      "Infrastructure & civil construction partner since 1995 (HQ: Mumbai) with 100+ executed projects, 1,900+ workforce, and ISO 9001:2015, ISO 14001:2015 & ISO 45001:2018 certifications across airports, industrial plants, highways, expressways, power plants, mining, and urban transport.",
+    logo: "/images/partners/bicpl.png",
+    highlight: "100+ Executed Infrastructure Projects",
+  },
+  {
+    name: "Pyrotech Group",
+    shortName: "Pyrotech Group",
+    category: "Electrical & Switchgear",
+    description:
+      "Our Electrical Partner — Sensor-to-Control-Room provider since 1976 (Udaipur) with 5 divisions, 7.5 lakh sq. ft. manufacturing, and exports to 42 countries. ASTA (IEC 61439-2), CPRI (IEEE-344 Seismic), SAMEER (IEC 61000-5-7 EMC), and PESO (Ex-p) certified panels, MCCs, control desks, and temperature sensors.",
+    logo: "/images/partners/pyrotech.png",
+    highlight: "Our Electrical Partner",
   },
 ]

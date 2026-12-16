@@ -90,6 +90,22 @@ export const clientsList = [
     highlight: "Supply of industrial automation products and turnkey instrumentation & control systems.",
     isGovernment: true,
   },
+  {
+    id: "balajee-group",
+    name: "Balajee Group",
+    logo: "/images/clients/balajee-group.png",
+    industry: "Infrastructure & Civil Construction",
+    highlight: "MEP (Mechanical, Electrical & Plumbing) engineering, installation, and turnkey execution.",
+    badge: "MEP Job",
+  },
+  {
+    id: "layerix",
+    name: "Layerix",
+    logo: "/images/clients/layerix.png",
+    industry: "ICT, ELV & Data Center Infrastructure",
+    highlight: "ICT, ELV (Extra Low Voltage), and Data Center infrastructure engineering and integration.",
+    badge: "ICT, ELV & Data Center",
+  },
 ]
 
 export const caseStudies = [

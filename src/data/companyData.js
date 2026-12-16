@@ -1,5 +1,5 @@
 export const companyInfo = {
-  name: "SIF Systems",
+  name: "SIF-EPX Group",
   groupName: "SIF-EPX Group",
   tagline: "Enlighten Process Excellence",
   badge: "Group of Technocrat",
@@ -79,64 +79,69 @@ export const companyInfo = {
   // Multi-location Offices
   offices: {
     corporate: {
-      type: "Corporate Office",
-      building: "I-Thum Business Park, Office No. 607, 6th Floor, Tower-C",
-      street: "Sector-62",
+      type: "Corporate & Head Office",
+      building: "Regus Wave One, L-2A, 36th Floor, Platinum Office, Wave One, Pocket-G",
+      street: "Sector-18",
       city: "Noida",
-      // TODO: Pincode discrepancy - SUMICHEM proposal states 201301 whereas Business Profile states 201309. Using 201309 from Profile pending client confirmation.
-      pincode: "201309",
-      district: "Gautam Buddha Nagar (GB Nagar)",
+      pincode: "201301",
+      district: "Gautam Buddha Nagar",
       state: "Uttar Pradesh",
       country: "India",
       fullAddress:
-        "I-Thum Business Park, Office No. 607, 6th Floor, Tower-C, Sector-62, Noida - 201309, UP, India",
+        "Regus Wave One, L-2A, 36th Floor, Platinum Office, Wave One, Pocket-G, Sector-18, Noida - 201301, District Gautam Buddha Nagar, (UP) India",
     },
     works: {
-      type: "Works & Manufacturing Unit",
-      building: "Plot No. 03, Sybly Industrial Area",
-      street: "Pawanpuri, Murad Nagar",
-      city: "Ghaziabad",
-      pincode: "201026",
-      state: "Uttar Pradesh",
+      type: "Works",
+      building: "Noida & Udaipur",
+      street: "",
+      city: "Noida & Udaipur",
+      pincode: "",
+      state: "Uttar Pradesh & Rajasthan",
       country: "India",
-      fullAddress:
-        "Plot No. 03, Sybly Industrial Area, Pawanpuri, Murad Nagar, Ghaziabad, UP - 201026, India",
+      fullAddress: "Noida & Udaipur",
     },
     branches: [
       {
-        city: "Vadodara",
-        state: "Gujarat",
+        city: "Mumbai",
+        state: "Maharashtra",
         region: "Western Region",
-        description: "Branch Office supporting Gujarat industrial corridor & process plants",
+        description: "Regus Mumbai Branch Office, India",
       },
       {
         city: "Ahmedabad",
         state: "Gujarat",
         region: "Western Region",
-        description: "Branch Office supporting engineering & sales operations",
+        description: "Branch Office supporting engineering & sales operations, India",
+      },
+      {
+        city: "Vadodara",
+        state: "Gujarat",
+        region: "Western Region",
+        description: "Branch Office supporting Gujarat industrial corridor & process plants, India",
       },
     ],
   },
 
   // Legacy single corporateOffice alias for backwards compatibility
   corporateOffice: {
-    building: "I-Thum Business Park, Office No. 607, 6th Floor, Tower-C",
-    street: "Sector-62",
+    building: "Regus Wave One, L-2A, 36th Floor, Platinum Office, Wave One, Pocket-G",
+    street: "Sector-18",
     city: "Noida",
-    pincode: "201309", // TODO: Client confirmation needed for 201301 vs 201309
+    pincode: "201301",
     district: "Gautam Buddha Nagar",
     state: "Uttar Pradesh",
     country: "India",
     fullAddress:
-      "I-Thum Business Park, Office No. 607, 6th Floor, Tower-C, Sector-62, Noida - 201309, UP, India",
+      "Regus Wave One, L-2A, 36th Floor, Platinum Office, Wave One, Pocket-G, Sector-18, Noida - 201301, District Gautam Buddha Nagar, (UP) India",
   },
 
   // Unified Contact Details
   contact: {
-    // TODO: Client to confirm preferred primary domain: sales@sif-epxindia.co.in vs sales@sifsystemsindia.com
-    phones: ["+91-95601-77522", "+91-93109-67545", "+91-120-4555252"],
-    emails: ["sales@sif-epxindia.co.in", "siddhartha@sif-epxindia.co.in", "sales@sifsystemsindia.com"],
-    websites: ["www.sif-epxindia.co.in", "www.sifsystemsindia.com"],
+    phones: ["+91-95601-77522", "+91-93109-67545", "+91-120-6532503", "+91-120-6532504"],
+    officePhone: "+91-120-6532503",
+    ddi: "+91-120-6532504",
+    emails: ["sales@sif-epxgroup.co.in"],
+    websites: ["www.sif-epxgroup.co.in"],
   },
 
   keyStats: [

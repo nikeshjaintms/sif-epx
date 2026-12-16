@@ -23,6 +23,18 @@ export const qualityStandards = [
     description: "ASME Section VIII (Pressure Vessels), ASME B31.3 (Process Piping), ASME B31.1 (Power Piping), API 650 (Storage Tanks).",
     icon: "CheckCircle2",
   },
+  {
+    code: "ISO 14001 & ISO 45001",
+    title: "Environmental & Occupational Health & Safety",
+    description: "ISO 14001:2015 (EMS) and ISO 45001:2018 (OHSMS) aligned across civil infrastructure, mining, switchboard manufacturing, and site execution.",
+    icon: "ShieldCheck",
+  },
+  {
+    code: "ASTA, CPRI, SAMEER & PESO",
+    title: "Type-Tested Panel & Hazardous Area Qualifications",
+    description: "ASTA (IEC 61439-2) MCCs, CPRI (IEEE-344) Seismic Panels, SAMEER (IEC 61000-5-7) EMC Shielding, and PESO (IEC 60079-2) Ex-p Purge Panels.",
+    icon: "Zap",
+  },
 ]
 
 export const safetyFramework = {
