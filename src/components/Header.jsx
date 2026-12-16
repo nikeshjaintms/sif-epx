@@ -268,14 +268,6 @@ export function Header() {
                               <Cpu className="w-3 h-3 text-[#001B79]" />
                               <span>Turnkey Packages</span>
                             </Link>
-                            <Link
-                              to="/contact"
-                              onClick={() => setServicesDropdownOpen(false)}
-                              className="px-2.5 py-1 rounded-lg bg-blue-900 text-white hover:bg-blue-800 text-xs font-semibold transition-all inline-flex items-center gap-1.5 shadow-2xs"
-                            >
-                              <Phone className="w-3 h-3 text-sky-300" />
-                              <span>Inquire / SLA</span>
-                            </Link>
                           </div>
                         </div>
 
@@ -389,14 +381,6 @@ export function Header() {
                             >
                               <Building2 className="w-3 h-3 text-[#001B79]" />
                               <span>Murad Nagar Works</span>
-                            </Link>
-                            <Link
-                              to="/contact"
-                              onClick={() => setProductsDropdownOpen(false)}
-                              className="px-2.5 py-1 rounded-lg bg-blue-900 text-white hover:bg-blue-800 text-xs font-semibold transition-all inline-flex items-center gap-1.5 shadow-2xs"
-                            >
-                              <Phone className="w-3 h-3 text-sky-300" />
-                              <span>Request Quote</span>
                             </Link>
                           </div>
                         </div>
