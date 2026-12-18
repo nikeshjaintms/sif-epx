@@ -93,7 +93,7 @@ export const clientsList = [
   {
     id: "balajee-group",
     name: "Balajee Group",
-    logo: "/images/clients/balajee-group.png",
+    logo: "/images/clients/balajee.png",
     industry: "Infrastructure & Civil Construction",
     highlight: "MEP (Mechanical, Electrical & Plumbing) engineering, installation, and turnkey execution.",
     badge: "MEP Job",
@@ -101,7 +101,7 @@ export const clientsList = [
   {
     id: "layerix",
     name: "Layerix",
-    logo: "/images/clients/layerix.png",
+    logo: "/images/clients/layerix-networks-logo.svg",
     industry: "ICT, ELV & Data Center Infrastructure",
     highlight: "ICT, ELV (Extra Low Voltage), and Data Center infrastructure engineering and integration.",
     badge: "ICT, ELV & Data Center",

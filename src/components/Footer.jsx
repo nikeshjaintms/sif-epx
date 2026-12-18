@@ -340,13 +340,13 @@ export function Footer() {
                   <div className="mb-1.5">
                     <span className="font-bold text-white block text-xs">Corporate Office</span>
                     <p className="text-sky-100 text-[11px] leading-snug font-normal">
-                      {companyInfo.offices.corporate.building}, Sector-62, Noida - {companyInfo.offices.corporate.pincode}, UP
+                      {companyInfo.offices.corporate.fullAddress}
                     </p>
                   </div>
                   <div className="mb-1.5">
                     <span className="font-bold text-yellow-300 block text-xs">Works (Ghaziabad)</span>
                     <p className="text-sky-100 text-[11px] leading-snug font-normal">
-                      {companyInfo.offices.works.building}, Murad Nagar, Ghaziabad - {companyInfo.offices.works.pincode}, UP
+                      {companyInfo.offices.works.fullAddress}
                     </p>
                   </div>
                   <div className="mb-1.5">
@@ -393,14 +393,14 @@ export function Footer() {
                 <div className="mb-2">
                   <span className="font-bold text-white block text-xs">Corporate Office</span>
                   <p className="text-sky-100 text-[11px] leading-snug font-normal">
-                    {companyInfo.offices.corporate.building}, Sector-62, Noida - {companyInfo.offices.corporate.pincode}, UP
+                    {companyInfo.offices.corporate.fullAddress}
                   </p>
                 </div>
 
                 <div className="mb-2">
                   <span className="font-bold text-yellow-300 block text-xs">Works (Ghaziabad)</span>
                   <p className="text-sky-100 text-[11px] leading-snug font-normal">
-                    {companyInfo.offices.works.building}, Murad Nagar, Ghaziabad - {companyInfo.offices.works.pincode}, UP
+                    {companyInfo.offices.works.fullAddress}
                   </p>
                 </div>
 

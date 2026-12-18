@@ -98,8 +98,8 @@ const contactStats = [
   {
     icon: Building,
     label: 'Corporate Office',
-    value: 'I-Thum Business Park, Office No. 607, 6th Floor, Tower-C, Sector-62, Noida - 201309, UP',
-    href: 'https://maps.google.com/?q=I-Thum+Sector+62+Noida',
+    value: 'Regus Wave One, L-2A, 36th Floor, Platinum Office, Wave One, Pocket-G, Sector-18, Noida-201301, District Gautam Buddha Nagar, (UP) India',
+    href: 'https://maps.google.com/?q=Regus+Wave+One+Sector+18+Noida+201301',
   },
   {
     icon: Phone,

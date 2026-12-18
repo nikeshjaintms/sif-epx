@@ -64,7 +64,7 @@ export const companyInfo = {
       role: "Partner (IIoT Solutions for Process Industries)",
     },
     {
-      name: "Anil Myra",
+      name: "C.P. Khandelwal",
       role: "Partner (Electrical Solutions - HT & LT Segment)",
     },
   ],
@@ -92,13 +92,13 @@ export const companyInfo = {
     },
     works: {
       type: "Works",
-      building: "Noida & Udaipur",
+      building: "Udaipur & Muradnagar",
       street: "",
-      city: "Noida & Udaipur",
+      city: "Udaipur & Muradnagar",
       pincode: "",
-      state: "Uttar Pradesh & Rajasthan",
+      state: "Rajasthan & Uttar Pradesh",
       country: "India",
-      fullAddress: "Noida & Udaipur",
+      fullAddress: "Udaipur & Muradnagar",
     },
     branches: [
       {
@@ -108,16 +108,22 @@ export const companyInfo = {
         description: "Regus Mumbai Branch Office, India",
       },
       {
-        city: "Ahmedabad",
-        state: "Gujarat",
-        region: "Western Region",
-        description: "Branch Office supporting engineering & sales operations, India",
+        city: "Bangalore",
+        state: "Karnataka",
+        region: "Southern Region",
+        description: "Branch Office supporting Southern Region engineering & client operations, India",
       },
       {
         city: "Vadodara",
         state: "Gujarat",
         region: "Western Region",
         description: "Branch Office supporting Gujarat industrial corridor & process plants, India",
+      },
+      {
+        city: "Ahmedabad",
+        state: "Gujarat",
+        region: "Western Region",
+        description: "Branch Office supporting engineering & sales operations, India",
       },
     ],
   },

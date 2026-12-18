@@ -140,7 +140,7 @@ export const partnersData = [
     category: "Civil & Infrastructure EPC",
     description:
       "Infrastructure & civil construction partner since 1995 (HQ: Mumbai) with 100+ executed projects, 1,900+ workforce, and ISO 9001:2015, ISO 14001:2015 & ISO 45001:2018 certifications across airports, industrial plants, highways, expressways, power plants, mining, and urban transport.",
-    logo: "/images/partners/bicpl.png",
+    logo: "/images/clients/balajee.png",
     highlight: "100+ Executed Infrastructure Projects",
   },
   {
