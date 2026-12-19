@@ -92,7 +92,7 @@ const contactStats = [
   {
     icon: MapPin,
     label: 'Works Unit',
-    value: 'Murad Nagar (FAT Bay)',
+    value: 'Udaipur & Muradnagar',
     href: 'https://maps.google.com/?q=Murad+Nagar+Industrial+Area+Ghaziabad',
   },
   {
@@ -104,7 +104,7 @@ const contactStats = [
   {
     icon: Phone,
     label: 'Mobile Number',
-    value: companyInfo.contact.phones[0],
+    value: `${companyInfo.contact.phones[0]} / ${companyInfo.contact.phones[1]}`,
     href: `tel:${companyInfo.contact.phones[0]}`,
   },
 ]

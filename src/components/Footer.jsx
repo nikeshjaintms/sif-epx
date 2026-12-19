@@ -414,15 +414,25 @@ export function Footer() {
                 <div className="pt-2 border-t border-white/15 space-y-1.5 text-white font-medium text-xs">
                   <div className="flex items-center space-x-1.5">
                     <Phone className="h-3 w-3 text-[#22B8F0] shrink-0" />
-                    <a href={`tel:${companyInfo.contact.phones[0]}`} className="hover:underline transition-colors font-mono text-[11px]">
-                      {companyInfo.contact.phones[0]}
-                    </a>
+                    <div className="flex flex-col gap-0.5">
+                      <a href={`tel:${companyInfo.contact.phones[0]}`} className="hover:underline transition-colors font-mono text-[11px]">
+                        {companyInfo.contact.phones[0]}
+                      </a>
+                      <a href={`tel:${companyInfo.contact.phones[1]}`} className="hover:underline transition-colors font-mono text-[11px]">
+                        {companyInfo.contact.phones[1]}
+                      </a>
+                    </div>
                   </div>
                   <div className="flex items-center space-x-1.5">
                     <Mail className="h-3 w-3 text-[#22B8F0] shrink-0" />
-                    <a href={`mailto:${companyInfo.contact.emails[0]}`} className="truncate hover:underline transition-colors font-mono text-[11px]">
-                      {companyInfo.contact.emails[0]}
-                    </a>
+                    <div className="flex flex-col gap-0.5 min-w-0">
+                      <a href={`mailto:${companyInfo.contact.emails[0]}`} className="truncate hover:underline transition-colors font-mono text-[11px]">
+                        {companyInfo.contact.emails[0]}
+                      </a>
+                      <a href={`mailto:${companyInfo.contact.emails[1]}`} className="truncate hover:underline transition-colors font-mono text-[11px]">
+                        {companyInfo.contact.emails[1]}
+                      </a>
+                    </div>
                   </div>
                 </div>
 

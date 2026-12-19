@@ -52,7 +52,7 @@ export const companyInfo = {
     {
       name: "Siddhartha Paul",
       role: "Business Head (EPCC Division - Process Industries)",
-      email: "siddhartha@sif-epxindia.co.in",
+      email: "siddhartha@sif-epxgroup.co.in",
       phone: "+91-95601-77522",
     },
     {
@@ -72,7 +72,7 @@ export const companyInfo = {
   director: {
     name: "Siddhartha Paul",
     title: "Director / Business Head",
-    emails: ["siddhartha@sif-epxindia.co.in"],
+    emails: ["siddhartha@sif-epxgroup.co.in"],
     phones: ["+91-95601-77522", "+91-93109-67545"],
   },
 
@@ -146,7 +146,7 @@ export const companyInfo = {
     phones: ["+91-95601-77522", "+91-93109-67545", "+91-120-6532503", "+91-120-6532504"],
     officePhone: "+91-120-6532503",
     ddi: "+91-120-6532504",
-    emails: ["sales@sif-epxgroup.co.in"],
+    emails: ["sales@sif-epxgroup.co.in", "siddhartha@sif-epxgroup.co.in"],
     websites: ["www.sif-epxgroup.co.in"],
   },
 
