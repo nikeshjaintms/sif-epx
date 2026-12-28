@@ -65,7 +65,6 @@ import { partnersData } from '../data/partnersData'
 import { MobileSnapSlider } from '../components/ui/MobileSnapSlider'
 import { MobileAccordionItem, MobileAccordionGroup } from '../components/ui/MobileAccordion'
 import { MobileTabs, TabPanel } from '../components/ui/MobileTabs'
-import { StrategicPartnershipsSection } from '../components/StrategicPartnershipsSection'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -2818,11 +2817,6 @@ function SifBespokeHomeThree() {
 
         </div>
       </section>
-
-      {/* ========================================================================= */}
-      {/* 11A. STRATEGIC PARTNERSHIPS — BALAJEE GROUP & VBS GROUP (CIVIL & MEP)    */}
-      {/* ========================================================================= */}
-      <StrategicPartnershipsSection id="strategic-partnerships" />
 
       {/* ========================================================================= */}
       {/* 11B. UNIQUE SELLING PROPOSITION (USP) — WHY CHOOSE SIF AS EPCC COMPANY */}
