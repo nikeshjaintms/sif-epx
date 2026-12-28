@@ -35,6 +35,7 @@ import ShinyText from '../components/reactbits/ShinyText'
 import { MobileTabs, TabPanel } from '../components/ui/MobileTabs'
 import { MobileBottomSheet } from '../components/ui/MobileBottomSheet'
 import { MobileSnapSlider } from '../components/ui/MobileSnapSlider'
+import { StrategicPartnershipsSection } from '../components/StrategicPartnershipsSection'
 
 export const Route = createFileRoute('/about')({
   head: () => ({
@@ -1713,6 +1714,11 @@ function AboutPage() {
 
         </div>
       </section>
+
+      {/* ========================================================================= */}
+      {/* 6B. STRATEGIC PARTNERSHIPS — BALAJEE GROUP & VBS GROUP (CIVIL & MEP)      */}
+      {/* ========================================================================= */}
+      <StrategicPartnershipsSection id="strategic-partnerships" />
 
       {/* ========================================================================= */}
       {/* 7. ESTEEMED CLIENTELE — CLIENT WALL (BENTO TRUST GRID)                    */}

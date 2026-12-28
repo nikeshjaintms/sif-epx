@@ -144,6 +144,15 @@ export const partnersData = [
     highlight: "100+ Executed Infrastructure Projects",
   },
   {
+    name: "VBS Land Assets & Infra Pvt. Ltd.",
+    shortName: "VBS Group",
+    category: "Civil & Infrastructure EPC",
+    description:
+      "Strategic Civil, Architectural, PEB & MEP execution partner founded in Bengaluru (2016; evolved 2025). Bureau Veritas ISO 9001:2015, ISO 14001:2015 & ISO 45001:2018 certified, with 2 Million Safe Man Hours across aviation redevelopment, industrial RCC/PEB buildings, internal roads, and underground pipeline infrastructure.",
+    logo: "/images/partnerships/vbs-logo.png",
+    highlight: "2 Million Safe Man Hours · Civil & MEP",
+  },
+  {
     name: "Pyrotech Group",
     shortName: "Pyrotech Group",
     category: "Electrical & Switchgear",
